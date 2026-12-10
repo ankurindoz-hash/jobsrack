@@ -1,3 +1,4 @@
+import { Platform } from 'react-native';
 import { SITES, titleCase, type JobCard, type SiteCode } from './api';
 import { getState, signOutLocal } from './store';
 
@@ -118,7 +119,7 @@ export function updateMe(site: SiteCode, f: Partial<User>, resume?: { uri: strin
   const fd = new FormData();
   Object.entries(f).forEach(([k, v]) => v !== undefined && fd.append(k, String(v)));
   if (resume) {
-    if (resume.file) fd.append('resume', resume.file, resume.name);
+    if (Platform.OS === 'web' && resume.file) fd.append('resume', resume.file, resume.name);
     else fd.append('resume', { uri: resume.uri, name: resume.name, type: resume.mimeType || 'application/pdf' } as any);
   }
   return call<User>(site, '/me', { body: fd });
@@ -183,7 +184,7 @@ export const resumeStatus = (site: SiteCode) => call<{ ready: boolean; country: 
 export function writeResume(site: SiteCode, f: ResumeInput, old?: { uri: string; name: string; mimeType?: string; file?: any } | null) {
   const fd = new FormData();
   Object.entries(f).forEach(([k, v]) => v && fd.append(k, String(v)));
-  if (old) fd.append('old_resume', (old.file ?? { uri: old.uri, name: old.name, type: old.mimeType || 'application/pdf' }) as any);
+  if (old) fd.append('old_resume', (Platform.OS === 'web' && old.file ? old.file : { uri: old.uri, name: old.name, type: old.mimeType || 'application/pdf' }) as any);
   return call<{ resume: ResumeDoc }>(site, '/resume/write', { body: fd, timeout: 120000 }).then((r) => r.resume);
 }
 

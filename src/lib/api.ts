@@ -1,3 +1,4 @@
+import { Platform } from 'react-native';
 export type SiteCode = 'ca' | 'in' | 'au' | 'gl';
 
 export const SITES: Record<SiteCode, { name: string; short: string; host: string; flag: string; example: string }> = {
@@ -124,7 +125,9 @@ export async function applyToJob(i: ApplyInput): Promise<{ ok: boolean; msg: str
   fd.append('phone', i.phone);
   fd.append('cover_letter', i.message);
   i.answers.forEach((a, n) => fd.append(`jr_q[${n}]`, a));
-  if (i.resume?.file) {
+  // On iPhone and Android the picker also returns an expo-file-system File object, which React Native's
+  // FormData cannot send (fetch fails before anything leaves the phone). Only the web build sends a real Blob.
+  if (Platform.OS === 'web' && i.resume?.file) {
     fd.append('media_upload', i.resume.file, i.resume.name);
   } else if (i.resume) {
     fd.append('media_upload', { uri: i.resume.uri, name: i.resume.name, type: i.resume.mimeType || 'application/pdf' } as any);
@@ -133,8 +136,13 @@ export async function applyToJob(i: ApplyInput): Promise<{ ok: boolean; msg: str
     // Signed-in job seekers: the application is linked to their account so it shows in "My applications".
     if (i.token) fd.append('jr_app_token', i.token);
     const r = await fetch(`${SITES[i.site].host}/wp-admin/admin-ajax.php`, { method: 'POST', body: fd });
-    const j = await r.json();
-    return { ok: Number(j.status) === 1, msg: String(j.msg || '') };
+    const t = await r.text();
+    try {
+      const j = JSON.parse(t);
+      return { ok: Number(j.status) === 1, msg: String(j.msg || '') };
+    } catch {
+      return { ok: false, msg: r.status === 413 ? 'Your resume is too large to send. Please use a file under 5 MB.' : `The job site could not process the application (error ${r.status}). Please try again in a minute.` };
+    }
   } catch {
     return { ok: false, msg: 'Could not send. Please check your connection and try again.' };
   }
