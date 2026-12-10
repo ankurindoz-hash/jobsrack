@@ -115,27 +115,32 @@ export type ApplyInput = {
 };
 
 export async function applyToJob(i: ApplyInput): Promise<{ ok: boolean; msg: string }> {
-  const fd = new FormData();
-  fd.append('action', 'jr_guest_apply');
-  fd.append('jr_guest', '1');
-  fd.append('jr_consent', '1');
-  fd.append('post_id', String(i.jobId));
-  fd.append('fullname', i.name);
-  fd.append('email', i.email);
-  fd.append('phone', i.phone);
-  fd.append('cover_letter', i.message);
-  i.answers.forEach((a, n) => fd.append(`jr_q[${n}]`, a));
-  // On iPhone and Android the picker also returns an expo-file-system File object, which React Native's
-  // FormData cannot send (fetch fails before anything leaves the phone). Only the web build sends a real Blob.
-  if (Platform.OS === 'web' && i.resume?.file) {
-    fd.append('media_upload', i.resume.file, i.resume.name);
-  } else if (i.resume) {
-    fd.append('media_upload', { uri: i.resume.uri, name: i.resume.name, type: i.resume.mimeType || 'application/pdf' } as any);
-  }
-  try {
-    // Signed-in job seekers: the application is linked to their account so it shows in "My applications".
-    if (i.token) fd.append('jr_app_token', i.token);
-    const r = await fetch(`${SITES[i.site].host}/wp-admin/admin-ajax.php`, { method: 'POST', body: fd });
+  // mode 'fs': Expo's documented way to upload a local file (expo-file-system File + expo/fetch).
+  // mode 'rn': React Native's classic { uri, name, type } part. Used as a fallback.
+  const build = (mode: 'fs' | 'rn') => {
+    const fd = new FormData();
+    fd.append('action', 'jr_guest_apply');
+    fd.append('jr_guest', '1');
+    fd.append('jr_consent', '1');
+    fd.append('post_id', String(i.jobId));
+    fd.append('fullname', i.name);
+    fd.append('email', i.email);
+    fd.append('phone', i.phone);
+    fd.append('cover_letter', i.message);
+    i.answers.forEach((a, n) => fd.append(`jr_q[${n}]`, a));
+    if (i.token) fd.append('jr_app_token', i.token); // links the application to the signed-in account
+    if (i.resume) {
+      if (Platform.OS === 'web' && i.resume.file) fd.append('media_upload', i.resume.file, i.resume.name);
+      else if (mode === 'fs') {
+        const { File: FsFile } = require('expo-file-system'); // native only
+        fd.append('media_upload', new FsFile(i.resume.uri), i.resume.name);
+      }
+      else fd.append('media_upload', { uri: i.resume.uri, name: i.resume.name, type: i.resume.mimeType || 'application/pdf' } as any);
+    }
+    return fd;
+  };
+  const url = `${SITES[i.site].host}/wp-admin/admin-ajax.php`;
+  const read = async (r: { status: number; text: () => Promise<string> }) => {
     const t = await r.text();
     try {
       const j = JSON.parse(t);
@@ -143,8 +148,21 @@ export async function applyToJob(i: ApplyInput): Promise<{ ok: boolean; msg: str
     } catch {
       return { ok: false, msg: r.status === 413 ? 'Your resume is too large to send. Please use a file under 5 MB.' : `The job site could not process the application (error ${r.status}). Please try again in a minute.` };
     }
-  } catch {
-    return { ok: false, msg: 'Could not send. Please check your connection and try again.' };
+  };
+  let first = '';
+  if (Platform.OS !== 'web' && i.resume) {
+    try {
+      const { fetch: expoFetch } = require('expo/fetch'); // native only
+      return await read(await expoFetch(url, { method: 'POST', body: build('fs') }));
+    } catch (e: any) {
+      first = String(e?.message || e);
+    }
+  }
+  try {
+    return await read(await fetch(url, { method: 'POST', body: build('rn') }));
+  } catch (e: any) {
+    const why = [first, String(e?.message || e)].filter(Boolean).join(' / ');
+    return { ok: false, msg: `Could not send your application. Please check your connection and try again.${why ? `\n\n(${why})` : ''}` };
   }
 }
 
