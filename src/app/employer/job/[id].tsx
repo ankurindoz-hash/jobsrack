@@ -89,7 +89,7 @@ export default function JobApplicants() {
       {!data ? (
         loading ? <Loading /> : <LoadError text={error} retry={reload} />
       ) : (
-        <FlatList
+        <FlatList contentInsetAdjustmentBehavior="automatic"
           data={list}
           keyExtractor={(a) => String(a.id)}
           contentContainerStyle={{ padding: 14 }}
@@ -141,7 +141,7 @@ function ApplicantSheet({ a, jobId, onClose, onStatus }: { a: Applicant; jobId: 
           <Ionicons name="close" size={26} color={colors.muted} />
         </Pressable>
       </View>
-      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
+      <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={{ padding: 16, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
         <Text style={k.sub}>
           {a.city ? `${a.city} · ` : ''}applied {timeAgo(a.applied)}
         </Text>

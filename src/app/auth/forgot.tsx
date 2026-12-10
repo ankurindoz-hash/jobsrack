@@ -26,7 +26,7 @@ export default function Forgot() {
     }
   };
   return (
-    <ScrollView contentContainerStyle={{ padding: 18 }} keyboardShouldPersistTaps="handled">
+    <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={{ padding: 18 }} keyboardShouldPersistTaps="handled">
       <Stack.Screen options={{ title: 'Reset password' }} />
       <Text style={[k.p, { marginBottom: 16 }]}>Enter the email on your account. We'll email you a link to set a new password.</Text>
       {done ? (

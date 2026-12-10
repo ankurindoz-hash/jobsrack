@@ -33,7 +33,7 @@ export default function Contact() {
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <Stack.Screen options={{ title: 'Contact us' }} />
-      <ScrollView contentContainerStyle={{ padding: 18 }} keyboardShouldPersistTaps="handled">
+      <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={{ padding: 18 }} keyboardShouldPersistTaps="handled">
         {done ? (
           <Text style={[k.card, k.p]}>{done}</Text>
         ) : (

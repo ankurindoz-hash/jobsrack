@@ -72,7 +72,7 @@ export function JobFormView({ id }: { id?: number }) {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
+      <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={{ padding: 16, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
         {!id && <Text style={[k.p, { marginBottom: 14 }]}>Posting is free. Your job goes live on JobsRack after a quick check.</Text>}
         <ErrorText text={err} />
         <Field label="Job title" value={f.title} onChangeText={up('title')} placeholder="e.g. Warehouse associate" />

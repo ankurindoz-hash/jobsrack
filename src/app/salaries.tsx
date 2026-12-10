@@ -23,7 +23,7 @@ export default function Salaries() {
       {!data ? (
         loading ? <Loading /> : <LoadError text={error} retry={reload} />
       ) : (
-        <FlatList
+        <FlatList contentInsetAdjustmentBehavior="automatic"
           data={data}
           keyExtractor={(s) => s.title}
           contentContainerStyle={{ padding: 14 }}

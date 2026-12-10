@@ -66,7 +66,7 @@ export default function PayChecker() {
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <Stack.Screen options={{ title: 'Am I paid fairly?' }} />
-      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
+      <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={{ padding: 16, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
         <Text style={[k.p, { marginBottom: 14 }]}>Compare your pay with real job ads on JobsRack. Free and private: nothing you enter is saved.</Text>
         <ErrorText text={err} />
         <Field label="Your job title" value={t} onChangeText={(x) => { setT(x); setRes(null); }} placeholder="e.g. Warehouse associate" />

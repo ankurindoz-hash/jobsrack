@@ -80,7 +80,7 @@ export default function JobScreen() {
           ),
         }}
       />
-      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 120 }}>
+      <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={{ padding: 16, paddingBottom: 120 }}>
         {!!error && <Text style={st.offline}>You are offline. Showing your saved copy.</Text>}
         <Text style={st.title}>{job.title}</Text>
         {!!job.company && (

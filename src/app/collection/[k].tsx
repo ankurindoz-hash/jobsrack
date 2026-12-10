@@ -39,7 +39,7 @@ export default function Collection() {
   return (
     <>
       <Stack.Screen options={{ title: head }} />
-      <FlatList
+      <FlatList contentInsetAdjustmentBehavior="automatic"
         data={jobs}
         keyExtractor={(j) => String(j.id)}
         renderItem={({ item }) => <JobRow job={{ ...item, site }} />}

@@ -13,7 +13,7 @@ export default function Article() {
   const { data: p, error, loading, reload } = useLoad(() => post(site, id), [site, id]);
   if (!p) return loading ? <Loading /> : <LoadError text={error} retry={reload} />;
   return (
-    <ScrollView contentContainerStyle={{ padding: 18, paddingBottom: 40 }}>
+    <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={{ padding: 18, paddingBottom: 40 }}>
       <Stack.Screen options={{ title: '' }} />
       {!!p.image && <Image source={{ uri: p.image }} style={{ width: '100%', height: 190, borderRadius: 12, marginBottom: 14 }} resizeMode="cover" />}
       <Text style={{ fontSize: 24, fontWeight: '800', color: colors.ink, lineHeight: 30 }}>{p.title}</Text>

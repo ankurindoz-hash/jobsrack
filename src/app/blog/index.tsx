@@ -14,7 +14,7 @@ export default function Blog() {
   return (
     <>
       <Stack.Screen options={{ title: 'Career advice' }} />
-      <FlatList
+      <FlatList contentInsetAdjustmentBehavior="automatic"
         data={data.items}
         keyExtractor={(p) => String(p.id)}
         contentContainerStyle={{ padding: 14 }}

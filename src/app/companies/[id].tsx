@@ -33,7 +33,7 @@ export default function Company() {
   };
   if (!c) return loading ? <Loading /> : <LoadError text={error} retry={reload} />;
   return (
-    <ScrollView contentContainerStyle={{ paddingVertical: 16, paddingBottom: 40 }}>
+    <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={{ paddingVertical: 16, paddingBottom: 40 }}>
       <Stack.Screen options={{ title: c.name }} />
       <View style={{ paddingHorizontal: 16 }}>
         <Text style={{ fontSize: 24, fontWeight: '800', color: colors.ink }}>{c.name}</Text>

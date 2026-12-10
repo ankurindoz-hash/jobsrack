@@ -97,7 +97,7 @@ export default function Conversation() {
         }}
       />
       {!!data.thread.job && <Text style={st.job}>About: {data.thread.job}</Text>}
-      <FlatList
+      <FlatList contentInsetAdjustmentBehavior="automatic"
         ref={list}
         data={data.messages}
         keyExtractor={(m) => String(m.id)}

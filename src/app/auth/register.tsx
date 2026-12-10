@@ -45,7 +45,7 @@ export default function Register() {
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <Stack.Screen options={{ title: 'Create account' }} />
-      <ScrollView contentContainerStyle={{ padding: 18 }} keyboardShouldPersistTaps="handled">
+      <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={{ padding: 18 }} keyboardShouldPersistTaps="handled">
         <Text style={{ fontSize: 24, fontWeight: '800', color: colors.ink }}>{emp ? 'Start hiring for free' : 'Create your free account'}</Text>
         <Text style={[k.p, { marginTop: 4, marginBottom: 18 }]}>
           {emp ? `Post jobs on ${SITES[site].name}, see applicants and message them, all from your phone.` : 'Apply faster, keep track of your applications and let employers find you.'}

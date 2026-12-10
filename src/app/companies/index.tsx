@@ -22,7 +22,7 @@ export default function Companies() {
       {!data ? (
         loading ? <Loading /> : <LoadError text={error} retry={reload} />
       ) : (
-        <FlatList
+        <FlatList contentInsetAdjustmentBehavior="automatic"
           data={data.items}
           keyExtractor={(c) => c.id}
           contentContainerStyle={{ padding: 14 }}

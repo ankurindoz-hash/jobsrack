@@ -21,7 +21,7 @@ export default function Applications() {
   return (
     <>
       <Stack.Screen options={{ title: 'My applications' }} />
-      <FlatList
+      <FlatList contentInsetAdjustmentBehavior="automatic"
         data={data}
         keyExtractor={(a) => String(a.job.id)}
         contentContainerStyle={{ paddingVertical: 12 }}

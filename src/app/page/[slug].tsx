@@ -13,7 +13,7 @@ export default function SitePage() {
   const { data, error, loading, reload } = useLoad(() => page(site, slug), [site, slug]);
   if (!data) return loading ? <Loading /> : <LoadError text={error} retry={reload} />;
   return (
-    <ScrollView contentContainerStyle={{ padding: 18, paddingBottom: 40 }}>
+    <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={{ padding: 18, paddingBottom: 40 }}>
       <Stack.Screen options={{ title: data.title }} />
       <Text style={{ fontSize: 24, fontWeight: '800', color: colors.ink, marginBottom: 10 }}>{data.title}</Text>
       <Html html={data.content} />

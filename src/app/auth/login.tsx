@@ -36,7 +36,7 @@ export default function Login() {
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <Stack.Screen options={{ title: 'Sign in' }} />
-      <ScrollView contentContainerStyle={{ padding: 18 }} keyboardShouldPersistTaps="handled">
+      <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={{ padding: 18 }} keyboardShouldPersistTaps="handled">
         <Text style={{ fontSize: 24, fontWeight: '800', color: colors.ink }}>Welcome back</Text>
         <Text style={[k.p, { marginTop: 4, marginBottom: 20 }]}>Sign in to your {SITES[site].name} account. Job seekers and employers use the same sign in.</Text>
         <ErrorText text={err} />

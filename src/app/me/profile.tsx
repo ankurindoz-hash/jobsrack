@@ -91,7 +91,7 @@ export default function Profile() {
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <Stack.Screen options={{ title: emp ? 'Company profile' : 'My profile' }} />
-      <ScrollView contentContainerStyle={{ padding: 18, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
+      <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={{ padding: 18, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
         <ErrorText text={err} />
         {!!ok && <Text style={[k.p, { color: colors.brand, marginBottom: 10, fontWeight: '700' }]}>{ok}</Text>}
         <Field label="Full name" value={f.name} onChangeText={up('name')} />

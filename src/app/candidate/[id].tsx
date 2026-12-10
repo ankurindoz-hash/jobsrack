@@ -32,7 +32,7 @@ export default function CandidateProfile() {
   };
 
   return (
-    <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
+    <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={{ padding: 16, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
       <Stack.Screen options={{ title: c.name }} />
       <Text style={{ fontSize: 24, fontWeight: '800', color: colors.ink }}>{c.name}</Text>
       <Text style={[k.sub, { marginTop: 4 }]}>{[c.headline, c.city].filter(Boolean).join(' · ')}</Text>

@@ -126,7 +126,7 @@ export default function ResumeWriter() {
 
   if (doc) {
     return (
-      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
+      <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
         <Stack.Screen options={{ title: 'Your new resume' }} />
         <Preview r={doc} site={site} />
         {doc.tips.length > 0 && (
@@ -153,7 +153,7 @@ export default function ResumeWriter() {
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <Stack.Screen options={{ title: 'AI resume builder' }} />
-      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
+      <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={{ padding: 16, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
         <View style={st.hero}>
           <Ionicons name="sparkles" size={26} color={colors.brand} />
           <View style={{ flex: 1 }}>
