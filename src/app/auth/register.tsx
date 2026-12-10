@@ -72,11 +72,17 @@ export default function Register() {
             <Text style={[k.p, { color: colors.brand, fontWeight: '700' }]}>Sign in</Text>
           </Pressable>
         </View>
-        <Pressable onPress={() => router.push('/page/privacy-policy')} style={{ marginTop: 16 }}>
-          <Text style={[k.hint, { textAlign: 'center' }]}>
-            By creating an account you agree to our <Text style={{ color: colors.brand }}>privacy policy</Text>.
+        <Text style={[k.hint, { textAlign: 'center', marginTop: 16 }]}>
+          By creating an account you agree to our{' '}
+          <Text style={{ color: colors.brand }} onPress={() => router.push('/page/terms-of-use')}>
+            terms of use
+          </Text>{' '}
+          and{' '}
+          <Text style={{ color: colors.brand }} onPress={() => router.push('/page/privacy-policy')}>
+            privacy policy
           </Text>
-        </Pressable>
+          . We do not tolerate abusive, offensive or fraudulent content or users: you can report or block anyone, and we act on reports within 24 hours.
+        </Text>
       </ScrollView>
     </KeyboardAvoidingView>
   );

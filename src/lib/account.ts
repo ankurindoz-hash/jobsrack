@@ -22,12 +22,12 @@ export type User = {
 
 export type Application = { job: JobCard; applied: number; status: string; viewed?: number };
 
-export type Thread = { id: string; with: string; job: string; last: string; time: number; unread: boolean };
+export type Thread = { id: string; with: string; job: string; last: string; time: number; unread: boolean; blocked?: boolean };
 export type Message = { id: number; mine: boolean; text: string; time: number };
 
 export type Salary = { title: string; avg: string; min: string; max: string; n: number };
 export type Company = { id: string; name: string; city: string; jobs: number; rating: number; reviews: number };
-export type CompanyDetail = Company & { about: string; website: string; jobs_list: JobCard[]; review_list: { stars: number; title: string; text: string; time: number }[] };
+export type CompanyDetail = Company & { about: string; website: string; jobs_list: JobCard[]; review_list: { id?: number; stars: number; title: string; text: string; time: number }[] };
 
 export type Post = { id: number; title: string; excerpt: string; image: string; time: number };
 export type PostDetail = Post & { content: string };
@@ -192,6 +192,11 @@ export const resumePdf = (site: SiteCode, resume: ResumeDoc, save = false) => ca
 /* ---------- Job extras: verified employer, report a job ---------- */
 export const jobExtra = (site: SiteCode, id: number) => call<{ verified: boolean }>(site, `/job/${id}/extra`);
 export const reportJob = (site: SiteCode, id: number, reason: string, details: string) => call<{ ok: boolean; message: string }>(site, `/job/${id}/report`, { body: { reason, details } });
+
+/* ---------- Safety: report and block (conversations, company reviews) ---------- */
+export const reportThread = (site: SiteCode, id: string, reason: string) => call<{ ok: boolean; message: string }>(site, `/messages/${id}/report`, { body: { reason } });
+export const blockThread = (site: SiteCode, id: string, on: boolean) => call<{ ok: boolean; blocked: boolean; message: string }>(site, `/messages/${id}/block`, { body: { on } });
+export const reportReview = (site: SiteCode, id: number, reason: string) => call<{ ok: boolean; message: string }>(site, `/review/${id}/report`, { body: { reason } });
 
 /* ---------- Job collections and pay checker ---------- */
 export type Collection = { k: string; title: string; intro: string };
