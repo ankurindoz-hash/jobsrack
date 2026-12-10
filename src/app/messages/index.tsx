@@ -12,11 +12,15 @@ export default function Threads() {
   const emp = useStore((s) => s.auth?.user.role === 'employer');
   const { data, error, loading, reload } = useLoad(() => threads(site), [site]);
   if (!data) return loading ? <Loading /> : <LoadError text={error} retry={reload} />;
+  // Be tolerant of the list arriving as a keyed object instead of a plain list.
+  const rows: typeof data = Array.isArray(data) ? data : (Object.values(data as any).filter((t: any) => t && typeof t === 'object' && t.id) as any);
   return (
-    <>
+    <View style={{ flex: 1, backgroundColor: colors.bg }}>
       <Stack.Screen options={{ title: 'Messages' }} />
       <FlatList
-        data={data}
+        style={{ flex: 1 }}
+        contentInsetAdjustmentBehavior="automatic"
+        data={rows}
         keyExtractor={(t) => t.id}
         refreshControl={<RefreshControl refreshing={loading} onRefresh={reload} tintColor={colors.brand} />}
         ListEmptyComponent={<Empty icon="chatbubbles-outline" title="No messages yet" text={emp ? 'Message an applicant or candidate and the conversation shows up here.' : 'When an employer messages you about a job, it shows up here.'} />}
@@ -45,7 +49,7 @@ export default function Threads() {
           </Pressable>
         )}
       />
-    </>
+    </View>
   );
 }
 
