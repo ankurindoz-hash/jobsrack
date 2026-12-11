@@ -46,6 +46,8 @@ add_action( 'wp_footer', function () {
 
 <script>
 (function(){
+function jrInit(){
+	if(window.__jrAppInit) return; window.__jrAppInit=1;
 	var s=document.getElementById('jr-app-strip'), f=document.querySelector('footer')||document.getElementById('footer');
 	if(s&&f&&f.parentNode){f.parentNode.insertBefore(s,f);}
 
@@ -73,6 +75,9 @@ add_action( 'wp_footer', function () {
 	[].forEach.call(pop.querySelectorAll('[data-jr-close]'),function(b){ b.addEventListener('click',close); });
 
 	setTimeout(function(){ pop.hidden=false; requestAnimationFrame(function(){ requestAnimationFrame(function(){ pop.style.transform='translateY(0)'; }); }); }, 3500);
+}
+// Run once the whole page is parsed: the site's optimiser can move this script above the pop-up markup.
+if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',jrInit); } else { jrInit(); }
 })();
 </script>
 	<?php
