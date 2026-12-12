@@ -22,6 +22,11 @@ add_action( 'wp_footer', function () {
 		<div style="min-width:240px">
 			<div style="font-size:20px;font-weight:700;line-height:1.3;color:#fff">Get the JobsRack app</div>
 			<div style="font-size:15px;line-height:1.5;color:#cfd8ea;margin-top:4px">Search and apply to jobs, track your applications and get job alerts on your iPhone. Free.</div>
+			<div style="font-size:14px;line-height:1.5;color:#cfd8ea;margin-top:8px">Follow JobsRack:
+				<a href="https://www.facebook.com/profile.php?id=61596825191506" target="_blank" rel="noopener" style="color:#7ee2a8;text-decoration:underline;margin-left:4px">Facebook</a>
+				<span aria-hidden="true">&middot;</span>
+				<a href="https://www.instagram.com/jobsrack/" target="_blank" rel="noopener" style="color:#7ee2a8;text-decoration:underline">Instagram</a>
+			</div>
 		</div>
 		<a href="<?php echo esc_url( $ios ); ?>" target="_blank" rel="noopener" style="display:inline-block;line-height:0">
 			<img src="<?php echo esc_url( $badge ); ?>" alt="Download on the App Store" width="150" height="50" loading="lazy" style="height:50px;width:auto;border:0">
