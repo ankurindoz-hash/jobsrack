@@ -122,6 +122,7 @@ export async function applyToJob(i: ApplyInput): Promise<{ ok: boolean; msg: str
     fd.append('action', 'jr_guest_apply');
     fd.append('jr_guest', '1');
     fd.append('jr_consent', '1');
+    fd.append('jr_from_app', Platform.OS); // lets the site tag applications sent from the app
     fd.append('post_id', String(i.jobId));
     fd.append('fullname', i.name);
     fd.append('email', i.email);
