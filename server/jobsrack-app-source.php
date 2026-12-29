@@ -70,7 +70,8 @@ add_filter( 'manage_users_custom_column', function ( $v, $col, $uid ) {
 	$app = get_user_meta( $uid, 'jr_source', true ) === 'app' || get_user_meta( $uid, 'jr_app_signup', true );
 	if ( ! $app ) return 'Website';
 	$os  = get_user_meta( $uid, 'jr_source_os', true );
-	$n   = count( (array) get_user_meta( $uid, 'jr_app_applied', true ) );
+	$list = get_user_meta( $uid, 'jr_app_applied', true );
+	$n   = is_array( $list ) ? count( $list ) : 0;
 	return '<strong>App</strong>' . ( $os ? ' (' . ( 'ios' === $os ? 'iPhone' : 'Android' ) . ')' : '' ) . ( $n ? '<br>' . $n . ' app application' . ( 1 === $n ? '' : 's' ) : '' );
 }, 10, 3 );
 
@@ -92,7 +93,7 @@ add_action( 'wp_dashboard_setup', function () {
 		$month = 0; foreach ( $users as $u ) if ( strtotime( $u->user_registered ) > time() - 30 * DAY_IN_SECONDS ) $month++;
 		$apps = get_users( array( 'number' => 200, 'meta_key' => 'jr_app_applied', 'meta_compare' => 'EXISTS' ) );
 		$rows = array();
-		foreach ( $apps as $u ) foreach ( (array) get_user_meta( $u->ID, 'jr_app_applied', true ) as $job => $t ) $rows[] = array( $t, $u, (int) $job );
+		foreach ( $apps as $u ) foreach ( ( is_array( $l = get_user_meta( $u->ID, 'jr_app_applied', true ) ) ? $l : array() ) as $job => $t ) $rows[] = array( $t, $u, (int) $job );
 		usort( $rows, function ( $a, $b ) { return $b[0] <=> $a[0]; } );
 		echo '<p><strong>' . count( $users ) . '</strong> app sign-ups (' . $month . ' in the last 30 days) &middot; <strong>' . count( $rows ) . '</strong> applications sent from the app. <a href="' . esc_url( admin_url( 'users.php?jr_src=app' ) ) . '">See all app sign-ups</a></p>';
 		echo '<h4 style="margin:12px 0 4px">Latest app sign-ups</h4><ul style="margin:0">';
