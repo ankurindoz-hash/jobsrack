@@ -3,7 +3,7 @@
 // ("coming soon" with a notify-me signup, or a Google Play button once the app is public).
 
 function jr22_price() { return function_exists( 'jr20_price_label' ) && function_exists( 'jr20_paid' ) && jr20_paid() ? jr20_price_label() : ''; }
-function jr22_app_live() { return 'yes' === get_option( 'jr22_app_live', 'no' ); }
+function jr22_app_live() { return 'yes' === get_option( 'jr22_app_live', 'no' ) || ( function_exists( 'jr_play_live' ) && jr_play_live() ); }
 function jr22_play_url() { return 'https://play.google.com/store/apps/details?id=com.jobsrack.app'; }
 
 /* ---------- 1. Main menu item ---------- */
