@@ -8,11 +8,12 @@
 // Google Play goes live by itself: the server checks the public Play page every 6 hours (cached), and once it
 // loads, the Google Play badge appears in the strip and Android visitors get the Play button.
 function jr_play_live() {
-	$v = get_transient( 'jr_play_live' );
+	if ( 'yes' === get_option( 'jr22_app_live', 'no' ) ) return true;
+	$v = get_transient( 'jr_play_live2' );
 	if ( false !== $v ) return '1' === $v;
 	$r  = wp_remote_get( 'https://play.google.com/store/apps/details?id=com.jobsrack.app&hl=en', array( 'timeout' => 6, 'redirection' => 2 ) );
 	$ok = ! is_wp_error( $r ) && 200 === (int) wp_remote_retrieve_response_code( $r ) && false !== strpos( wp_remote_retrieve_body( $r ), 'com.jobsrack.app' );
-	set_transient( 'jr_play_live', $ok ? '1' : '0', $ok ? DAY_IN_SECONDS : 6 * HOUR_IN_SECONDS );
+	set_transient( 'jr_play_live2', $ok ? '1' : '0', $ok ? DAY_IN_SECONDS : 6 * HOUR_IN_SECONDS );
 	return $ok;
 }
 
